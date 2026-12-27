@@ -1,0 +1,27 @@
+@page
+@model ShiftLog.Web.Pages.Shifts.CreateModel
+@{ ViewData["Title"] = "Start a shift"; }
+
+<h1 class="h3">Start a shift</h1>
+<form method="post" class="col-md-6">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Form.BoilerId" class="form-label">Boiler</label>
+        <select asp-for="Form.BoilerId" asp-items="Model.BoilerOptions" class="form-select"></select>
+    </div>
+    <div class="row">
+        <div class="col mb-3">
+            <label asp-for="Form.Date" class="form-label"></label>
+            <input asp-for="Form.Date" type="date" class="form-control" />
+        </div>
+        <div class="col mb-3">
+            <label asp-for="Form.Shift" class="form-label"></label>
+            <select asp-for="Form.Shift" asp-items="Html.GetEnumSelectList<Shift>()" class="form-select"></select>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Form.OperatorName" class="form-label"></label>
+        <input asp-for="Form.OperatorName" class="form-control" />
+    </div>
+    <button class="btn btn-primary">Open the log</button>
+</form>

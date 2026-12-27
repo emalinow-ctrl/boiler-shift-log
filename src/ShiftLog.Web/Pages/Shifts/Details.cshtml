@@ -1,0 +1,90 @@
+@page "{id:int}"
+@model ShiftLog.Web.Pages.Shifts.DetailsModel
+@{
+    var s = Model.Shift;
+    ViewData["Title"] = $"{s.Boiler!.Tag} {s.Date:yyyy-MM-dd} {s.Shift}";
+    string Band(Parameter p)
+    {
+        var l = s.Boiler.Limits.FirstOrDefault(x => x.Parameter == p);
+        if (l is null) return "";
+        return (l.Low, l.High) switch
+        {
+            (double lo, double hi) => $"{lo:0.##}–{hi:0.##}",
+            (double lo, null) => $"≥ {lo:0.##}",
+            (null, double hi) => $"≤ {hi:0.##}",
+            _ => "",
+        };
+    }
+}
+
+<h1 class="h3">@s.Boiler.Tag · @s.Date.ToString("dddd yyyy-MM-dd") · @s.Shift shift</h1>
+<p class="text-muted">Operator: @s.OperatorName · @(s.IsClosed ? $"Closed {s.ClosedAt:yyyy-MM-dd HH:mm} UTC" : "Open")</p>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<table class="table table-sm readings">
+    <thead>
+        <tr>
+            <th>Time (UTC)</th>
+            @foreach (var p in DetailsModel.Columns)
+            {
+                <th>@ParameterInfo.Label(p)<br /><small class="text-muted">@ParameterInfo.Unit(p) · normal @Band(p)</small></th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in s.Readings)
+    {
+        var flagged = Model.ExcursionsFor(r).ToDictionary(e => e.Parameter);
+        <tr>
+            <td>@r.TakenAt.ToString("HH:mm")</td>
+            @foreach (var p in DetailsModel.Columns)
+            {
+                if (flagged.TryGetValue(p, out var e))
+                {
+                    <td class="out-of-range" title="@e.Describe()">@r.ValueOf(p).ToString("0.##") @(e.Kind == ExcursionKind.AboveHigh ? "▲" : "▼")</td>
+                }
+                else
+                {
+                    <td>@r.ValueOf(p).ToString("0.##")</td>
+                }
+            }
+        </tr>
+    }
+    @if (s.Readings.Count == 0)
+    {
+        <tr><td colspan="@(DetailsModel.Columns.Length + 1)" class="text-muted">No rounds logged yet.</td></tr>
+    }
+    </tbody>
+</table>
+
+@if (!s.IsClosed)
+{
+    <h2 class="h5 mt-4">Log a round</h2>
+    <form method="post" asp-page-handler="Reading" class="row g-2 align-items-end">
+        <div class="col-md-2"><label class="form-label">Steam pressure (kPa)</label><input asp-for="NewReading.SteamPressureKPa" class="form-control" step="any" /></div>
+        <div class="col-md-2"><label class="form-label">Water level (% glass)</label><input asp-for="NewReading.DrumLevelPercent" class="form-control" step="any" /></div>
+        <div class="col-md-2"><label class="form-label">Feedwater (°C)</label><input asp-for="NewReading.FeedwaterTempC" class="form-control" step="any" /></div>
+        <div class="col-md-2"><label class="form-label">Stack (°C)</label><input asp-for="NewReading.StackTempC" class="form-control" step="any" /></div>
+        <div class="col-md-1"><label class="form-label">O2 (%)</label><input asp-for="NewReading.FlueO2Percent" class="form-control" step="any" /></div>
+        <div class="col-md-2"><label class="form-label">Conductivity (µS/cm)</label><input asp-for="NewReading.ConductivityUsCm" class="form-control" step="any" /></div>
+        <div class="col-md-1"><button class="btn btn-primary w-100">Save</button></div>
+    </form>
+
+    <h2 class="h5 mt-4">Close the shift</h2>
+    <form method="post" asp-page-handler="Close" class="col-md-6">
+        <div class="form-check"><input asp-for="Close.LowWaterCutoffTested" class="form-check-input" /><label asp-for="Close.LowWaterCutoffTested" class="form-check-label">Low-water cutoff tested</label></div>
+        <div class="form-check mb-2"><input asp-for="Close.BottomBlowdownDone" class="form-check-input" /><label asp-for="Close.BottomBlowdownDone" class="form-check-label">Bottom blowdown done</label></div>
+        <label asp-for="Close.Notes" class="form-label">Notes for the next shift</label>
+        <textarea asp-for="Close.Notes" class="form-control mb-2" rows="3"></textarea>
+        <button class="btn btn-outline-primary">Close and hand over</button>
+    </form>
+}
+else
+{
+    <ul>
+        <li>Low-water cutoff tested: @(s.LowWaterCutoffTested ? "yes" : "no")</li>
+        <li>Bottom blowdown done: @(s.BottomBlowdownDone ? "yes" : "no")</li>
+    </ul>
+    @if (!string.IsNullOrWhiteSpace(s.Notes)) { <p><strong>Notes:</strong> @s.Notes</p> }
+}

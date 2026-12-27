@@ -1,0 +1,40 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Boilers"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Boiler shift log</h1>
+    <a class="btn btn-primary" asp-page="/Shifts/Create">Start a shift</a>
+</div>
+
+@foreach (var row in Model.Boilers)
+{
+    <section class="card mb-4">
+        <div class="card-header"><strong>@row.Boiler.Tag</strong> · @row.Boiler.Description</div>
+        <div class="card-body p-0">
+            @if (row.Recent.Count == 0)
+            {
+                <p class="p-3 mb-0 text-muted">No shifts logged yet.</p>
+            }
+            else
+            {
+                <table class="table mb-0">
+                    <thead><tr><th>Date</th><th>Shift</th><th>Operator</th><th>Rounds</th><th>Out of range</th><th>Status</th></tr></thead>
+                    <tbody>
+                    @foreach (var s in row.Recent)
+                    {
+                        <tr>
+                            <td><a asp-page="/Shifts/Details" asp-route-id="@s.Shift.Id">@s.Shift.Date.ToString("yyyy-MM-dd")</a></td>
+                            <td>@s.Shift.Shift</td>
+                            <td>@s.Shift.OperatorName</td>
+                            <td>@s.Rounds</td>
+                            <td class="@(s.Excursions > 0 ? "text-danger fw-bold" : "")">@s.Excursions</td>
+                            <td>@(s.Shift.IsClosed ? "Closed" : "Open")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </section>
+}

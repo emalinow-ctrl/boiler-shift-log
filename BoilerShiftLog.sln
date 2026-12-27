@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B5887211-A872-4BD2-AD99-C4FFAAF882EC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShiftLog.Web", "src\ShiftLog.Web\ShiftLog.Web.csproj", "{B00C2D24-8E9B-41D7-9902-BFD29A8BF5CA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{675B5FE7-7F4D-421C-9445-5058F932AE71}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShiftLog.Tests", "tests\ShiftLog.Tests\ShiftLog.Tests.csproj", "{FC52242B-E02F-4301-83E7-FD3BB9BEC1C4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B00C2D24-8E9B-41D7-9902-BFD29A8BF5CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B00C2D24-8E9B-41D7-9902-BFD29A8BF5CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B00C2D24-8E9B-41D7-9902-BFD29A8BF5CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B00C2D24-8E9B-41D7-9902-BFD29A8BF5CA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC52242B-E02F-4301-83E7-FD3BB9BEC1C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC52242B-E02F-4301-83E7-FD3BB9BEC1C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC52242B-E02F-4301-83E7-FD3BB9BEC1C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC52242B-E02F-4301-83E7-FD3BB9BEC1C4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B00C2D24-8E9B-41D7-9902-BFD29A8BF5CA} = {B5887211-A872-4BD2-AD99-C4FFAAF882EC}
+		{FC52242B-E02F-4301-83E7-FD3BB9BEC1C4} = {675B5FE7-7F4D-421C-9445-5058F932AE71}
+	EndGlobalSection
+EndGlobal
